@@ -1,4 +1,4 @@
-<nav x-data="{ open: false, profileOpen: false, scrolled: false, confirmationOpen: false, logoutForm: null }" @scroll.window="scrolled = window.scrollY > 8" @keydown.escape.window="open = false; profileOpen = false; confirmationOpen = false" class="sticky top-0 z-30 border-b border-white/10 bg-[#34415f] text-white transition-shadow duration-300" :class="scrolled ? 'shadow-xl shadow-slate-900/25' : 'shadow-lg shadow-slate-900/10'">
+<nav x-data="{ open: false, scrolled: false, confirmationOpen: false, logoutForm: null }" @scroll.window="scrolled = window.scrollY > 8" @keydown.escape.window="open = false; confirmationOpen = false" class="sticky top-0 z-50 border-b border-white/10 bg-[#34415f] text-white transition-shadow duration-300" :class="scrolled ? 'shadow-xl shadow-slate-900/25' : 'shadow-lg shadow-slate-900/10'">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-[72px] items-center justify-between gap-6">
             <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-3" wire:navigate>
@@ -18,16 +18,16 @@
                 <a href="{{ route('transkrip.settings') }}" wire:navigate class="rounded-xl px-4 py-2.5 text-sm font-semibold transition {{ request()->routeIs('transkrip.settings') ? 'bg-[#ff862d] text-white shadow-lg shadow-orange-900/20' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">Pengaturan Transkrip</a>
             </div>
 
-            <div class="relative hidden sm:block">
-                <button @click="profileOpen = !profileOpen" :aria-expanded="profileOpen" class="flex items-center gap-3 rounded-2xl p-1.5 pr-2 text-left transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-orange-300/60">
+            <details class="group relative hidden sm:block" @click.outside="$el.open = false" @keydown.escape.prevent="$el.open = false">
+                <summary aria-controls="profile-menu" class="flex list-none cursor-pointer items-center gap-3 rounded-2xl p-1.5 pr-2 text-left transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-orange-300/60">
                     <div class="hidden lg:block">
                         <p class="text-sm font-bold">{{ auth()->user()->name }}</p>
                         <p class="text-xs text-slate-300">Administrator</p>
                     </div>
                     <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#ffac3f] font-bold text-[#34415f]">{{ auth()->user()->initials() }}</span>
-                    <svg class="hidden h-4 w-4 text-slate-300 lg:block transition-transform" :class="profileOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div x-show="profileOpen" x-transition @click.outside="profileOpen = false" class="absolute right-0 top-14 w-64 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xl shadow-slate-900/20" style="display: none;">
+                    <svg class="hidden h-4 w-4 text-slate-300 transition-transform group-open:rotate-180 lg:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div id="profile-menu" class="absolute right-0 top-14 z-50 hidden w-64 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xl shadow-slate-900/20 group-open:block">
                     <div class="border-b border-slate-100 px-3 py-3">
                         <p class="truncate text-sm font-bold text-[#0d1b3e]">{{ auth()->user()->name }}</p>
                         <p class="truncate text-xs text-slate-500">{{ auth()->user()->email }}</p>
@@ -44,7 +44,7 @@
                         </button>
                     </form>
                 </div>
-            </div>
+            </details>
 
             <button @click="open = !open" class="rounded-xl p-2 text-slate-200 hover:bg-white/10 md:hidden" aria-label="Buka menu">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>

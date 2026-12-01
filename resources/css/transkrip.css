@@ -356,6 +356,7 @@
 .transcript-photo {
     margin-top: 15px;
     margin-left: 330px;
+    transform: translateX(35px);
     font-family: calibri, arial, sans-serif;
     font-size: 12px;
     line-height: 1.2;
